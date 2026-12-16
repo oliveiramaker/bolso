@@ -510,6 +510,112 @@ body{overflow:hidden}
  .wallet-metric small,.wallet-metric-wide small{color:#737b85!important}
  .wallet-metric,.wallet-insights{background:rgba(255,255,255,.78)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:rgba(30,40,50,.1)!important}
 }
+
+/* ═══ LIQUID GLASS — adaptive glass material ═══ */
+:root{
+ --glass-fill:rgba(255,255,255,.075);
+ --glass-fill-strong:rgba(255,255,255,.115);
+ --glass-stroke:rgba(255,255,255,.14);
+ --glass-shine:rgba(255,255,255,.22);
+ --glass-shadow:0 12px 34px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.11);
+ --glass-blur:blur(22px) saturate(165%);
+}
+@supports(backdrop-filter:blur(1px)){
+ .wallet-balance-card,.wallet-metric,.wallet-insights,.wallet-activity,.wallet-chart,
+ .card,.hero,.inc-item,.exp-item,.budget-item,.goal-item,.stat-box,.hero-stat,
+ .search-wrap,.fi,.sort-select,.month-badge,.icon-btn,.sheet,.toast,.bottom-nav,.fab,
+ .wallet-actions button{
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+ }
+}
+.wallet-balance-card,.wallet-metric,.wallet-insights,.wallet-activity,.wallet-chart,
+.card,.hero,.inc-item,.exp-item,.budget-item,.goal-item,.stat-box,.hero-stat{
+ position:relative;isolation:isolate;
+ background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035))!important;
+ border:1px solid var(--glass-stroke)!important;
+ box-shadow:var(--glass-shadow)!important;
+}
+.wallet-balance-card:before,.wallet-metric:before,.wallet-insights:before,
+.wallet-activity:before,.wallet-chart:before,.card:before,.hero:before,
+.inc-item:before,.exp-item:before,.budget-item:before,.goal-item:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(135deg,rgba(255,255,255,.13),transparent 34%,transparent 72%,rgba(255,255,255,.025));
+}
+.wallet-balance-card{border-radius:24px!important;overflow:hidden!important}
+.wallet-balance-card:after{
+ content:"";position:absolute;pointer-events:none;z-index:0;inset:-45% -18% auto auto;width:70%;height:145%;
+ background:radial-gradient(ellipse,rgba(255,255,255,.13),transparent 68%);
+ filter:blur(12px)
+}
+.wallet-card-content{z-index:2!important}
+.wallet-metric,.wallet-insights,.wallet-activity,.wallet-chart{border-radius:19px!important}
+.wallet-actions button,.month-badge,.icon-btn,.btn,.chip,.wallet-metric-wide button{
+ transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.wallet-actions button,.month-badge,.icon-btn{
+ background:var(--glass-fill)!important;border:1px solid var(--glass-stroke)!important;
+ box-shadow:inset 0 1px 0 var(--glass-shine),0 5px 18px rgba(0,0,0,.08)!important;
+ border-radius:15px!important;
+}
+.wallet-actions button:active,.icon-btn:active,.month-badge:active{transform:scale(.97)}
+.wallet-metric-wide button,.btn-primary,.fab{
+ background:linear-gradient(145deg,#f7f7f7,#dcdcdc)!important;color:#101010!important;
+ border:1px solid rgba(255,255,255,.65)!important;
+ box-shadow:0 7px 22px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.8)!important;
+}
+.fi,.sort-select,.search-wrap{
+ background:rgba(255,255,255,.055)!important;border:1px solid var(--glass-stroke)!important;
+ border-radius:13px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+.fi:focus,.sort-select:focus,.search-wrap:focus-within{
+ border-color:rgba(255,255,255,.4)!important;box-shadow:0 0 0 3px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.sheet{border-radius:25px 25px 0 0!important;background:rgba(22,23,25,.88)!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 -18px 60px rgba(0,0,0,.3)!important}
+.toast{backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);background:rgba(28,29,32,.82)!important;border:1px solid var(--glass-stroke)!important}
+.bottom-nav{
+ background:rgba(24,25,28,.68)!important;border:1px solid rgba(255,255,255,.18)!important;
+ box-shadow:0 12px 36px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.17)!important;
+ -webkit-backdrop-filter:blur(30px) saturate(185%)!important;backdrop-filter:blur(30px) saturate(185%)!important;
+}
+.nav-btn{border-radius:13px!important;transition:background .2s ease,color .2s ease,transform .2s ease}
+.nav-btn.active{background:rgba(255,255,255,.13)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.fab{border-radius:18px!important}
+.btn,.chip{border-radius:12px}
+.btn-ghost{background:var(--glass-fill)!important;border-color:var(--glass-stroke)!important;box-shadow:inset 0 1px 0 var(--glass-shine)}
+.prog{overflow:hidden;border-radius:99px}.prog-fill{border-radius:99px}
+@media(prefers-color-scheme:light){
+ :root{
+  --glass-fill:rgba(255,255,255,.58);--glass-fill-strong:rgba(255,255,255,.76);
+  --glass-stroke:rgba(255,255,255,.88);--glass-shine:rgba(255,255,255,.95);
+  --glass-shadow:0 10px 28px rgba(35,45,60,.075),inset 0 1px 0 rgba(255,255,255,.95);
+ }
+ .wallet-balance-card,.wallet-metric,.wallet-insights,.wallet-activity,.wallet-chart,
+ .card,.hero,.inc-item,.exp-item,.budget-item,.goal-item,.stat-box,.hero-stat{
+  background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(255,255,255,.58))!important;
+  border-color:rgba(255,255,255,.92)!important;
+ }
+ .wallet-balance-card:before,.wallet-metric:before,.wallet-insights:before,
+ .wallet-activity:before,.wallet-chart:before,.card:before,.hero:before{
+  background:linear-gradient(135deg,rgba(255,255,255,.9),transparent 40%,rgba(255,255,255,.12));
+ }
+ .wallet-actions button,.month-badge,.icon-btn{
+  background:rgba(255,255,255,.65)!important;border-color:rgba(255,255,255,.9)!important;
+  box-shadow:inset 0 1px 0 #fff,0 5px 18px rgba(35,45,60,.06)!important;
+ }
+ .fi,.sort-select,.search-wrap{background:rgba(255,255,255,.66)!important;border-color:rgba(190,198,208,.55)!important}
+ .bottom-nav{background:rgba(250,251,253,.68)!important;border-color:rgba(255,255,255,.95)!important;box-shadow:0 12px 36px rgba(35,45,60,.12),inset 0 1px 0 #fff!important}
+ .nav-btn{color:#69717c}.nav-btn.active{background:rgba(30,38,50,.08)!important;color:#17191c;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+ .sheet{background:rgba(250,251,253,.9)!important;border-color:rgba(255,255,255,.95)!important;color:#17191c}
+ .toast{background:rgba(255,255,255,.84)!important;border-color:rgba(255,255,255,.95)!important;color:#17191c}
+ .btn-ghost{color:#252a31!important}
+ .wallet-balance-card:after{background:radial-gradient(ellipse,rgba(255,255,255,.9),transparent 68%)}
+}
+@media(hover:hover){
+ .wallet-actions button:hover,.month-badge:hover,.icon-btn:hover{transform:translateY(-2px);box-shadow:0 9px 24px rgba(0,0,0,.12),inset 0 1px 0 var(--glass-shine)!important}
+ .wallet-metric:hover,.wallet-insights:hover,.wallet-activity:hover{border-color:rgba(255,255,255,.24)!important}
+}
+@media(prefers-reduced-motion:reduce){.wallet-actions button,.month-badge,.icon-btn,.nav-btn{transition:none!important}}
 </style>
 </head>
 <body>
