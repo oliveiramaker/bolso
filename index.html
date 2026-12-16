@@ -842,8 +842,8 @@ body{overflow:hidden}
     <div class="sec" style="margin-top:20px;">Exportar / Importar</div>
     <button class="btn" style="background:rgba(96,192,240,.1);color:var(--info);border:1px solid rgba(96,192,240,.2);margin-bottom:8px;" onclick="exportCSV()">📊 Exportar CSV</button>
     <button class="btn btn-ghost" onclick="exportJSON()">📦 Backup JSON</button>
-    <button class="btn" style="background:rgba(255,184,77,.08);color:var(--warn);border:1px solid rgba(255,184,77,.18);margin-top:8px;" onclick="document.getElementById('import-file').click()">📥 Importar backup JSON</button>
-    <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importJSON(event)">
+    <button class="btn" style="background:rgba(255,184,77,.08);color:var(--warn);border:1px solid rgba(255,184,77,.18);margin-top:8px;" onclick="triggerBackupImport('import-file')">📥 Importar backup JSON</button>
+    <input type="file" id="import-file" accept=".json,application/json,text/json" style="position:fixed;left:-10000px;top:0;width:1px;height:1px;opacity:0;" onchange="importJSON(event)">
   </div>
 </div>
 
@@ -1003,8 +1003,8 @@ body{overflow:hidden}
   </div>
   <div class="settings-row">
     <div><div class="settings-label">Restaurar backup</div><div class="settings-sub">Importar arquivo JSON</div></div>
-    <button class="btn" style="width:auto;padding:8px 14px;font-size:13px;background:rgba(255,184,77,.08);color:var(--warn);" onclick="document.getElementById('import-file2').click()">📥</button>
-    <input type="file" id="import-file2" accept=".json" style="display:none;" onchange="importJSON(event)">
+    <button class="btn" style="width:auto;padding:8px 14px;font-size:13px;background:rgba(255,184,77,.08);color:var(--warn);" onclick="triggerBackupImport('import-file2')">📥</button>
+    <input type="file" id="import-file2" accept=".json,application/json,text/json" style="position:fixed;left:-10000px;top:0;width:1px;height:1px;opacity:0;" onchange="importJSON(event)">
   </div>
   <div class="danger-zone">
     <div class="danger-zone-title">Zona de Perigo</div>
@@ -1764,28 +1764,38 @@ function normalizeBackup(raw){
   restored.expenses.forEach(function(e){if(e.status!=='paid'&&e.status!=='pending')e.status='paid';if(e.status==='paid'&&!e.paidAt)e.paidAt=e.date;});
   return restored;
 }
-function importJSON(event){
-  var input=event.target,file=input.files&&input.files[0];
-  if(!file)return;
+function triggerBackupImport(id){
+  var input=document.getElementById(id);
+  if(!input)return;
   input.value='';
-  if(file.size>20*1024*1024){showToast('❌ Backup maior que 20 MB');return;}
+  input.click();
+}
+function importJSON(event){
+  var input=event&&event.target,file=input&&input.files&&input.files[0];
+  if(!file)return;
+  if(file.size>20*1024*1024){input.value='';alert('Este backup ultrapassa o limite de 20 MB.');return;}
   var reader=new FileReader();
-  reader.onerror=function(){showToast('❌ Não foi possível ler o arquivo');};
+  reader.onerror=function(){input.value='';alert('O dispositivo não conseguiu ler o arquivo. Tente selecionar o JSON novamente.');};
   reader.onload=function(){
     try{
-      var restored=normalizeBackup(JSON.parse(String(reader.result||'')));
-      var message='Restaurar '+restored.incomes.length+' entrada(s) e '+restored.expenses.length+' despesa(s)?\\n\\nOs dados atuais serão substituídos. Faça um backup antes de continuar.';
+      var raw=String(reader.result||'').replace(/^\uFEFF/,'').trim();
+      if(!raw)throw new Error('O arquivo está vazio.');
+      var restored=normalizeBackup(JSON.parse(raw));
+      var message='Restaurar '+restored.incomes.length+' entrada(s) e '+restored.expenses.length+' despesa(s)?\n\nOs dados atuais serão substituídos. Faça um backup antes de continuar.';
       if(!confirm(message))return;
-      // Persistir primeiro: se o armazenamento falhar, manter os dados atuais.
       localStorage.setItem(SK,JSON.stringify(restored));
       db=restored;
       activeCatF='all';activePayF='all';
       closeModal('m-settings');
       render();
       showToast('✅ Backup restaurado com sucesso!');
-    }catch(err){console.error('Falha ao importar backup',err);alert('Não foi possível restaurar o backup: '+(err.message||'arquivo inválido'));}
+    }catch(err){
+      console.error('Falha ao importar backup',err);
+      alert('Não foi possível restaurar o backup. '+(err&&err.message?err.message:'Verifique se selecionou um backup JSON válido.'));
+    }finally{input.value='';}
   };
-  reader.readAsText(file,'UTF-8');
+  try{reader.readAsText(file,'UTF-8');}
+  catch(err){input.value='';alert('Falha ao abrir o arquivo: '+(err.message||'erro desconhecido'));}
 }
 function dl(name,href){
   var a=document.createElement('a');a.download=name;a.href=href;
