@@ -9,7 +9,8 @@
 
 <title>Bolso — Controle financeiro</title>
 <link rel="manifest" href="./manifest.json">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+<script>tailwind={config:{corePlugins:{preflight:false},theme:{extend:{colors:{bolso:{bg:"#090a0b",panel:"#101214",lime:"#c9f23d"}}}}};</script>
+<script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -325,30 +326,30 @@ body{overflow:hidden}
 <div class="screen active" id="s-dash">
   <div class="topbar wallet-topbar">
     <div><div class="wallet-eyebrow">SEU ESPAÇO FINANCEIRO</div><div class="topbar-title">Olá, seu Bolso<span class="wallet-wave"> ✳</span></div></div>
-    <div class="topbar-right"><button class="month-badge" id="badge-dash" onclick="openMonthPicker()"><span id="lbl-dash"></span> ▾</button><button class="icon-btn wallet-avatar" aria-label="Configurações" onclick="openSettingsModal()">⚙</button></div>
+    <div class="topbar-right flex items-center gap-2"><button class="month-badge" id="badge-dash" onclick="openMonthPicker()"><span id="lbl-dash"></span> ▾</button><button class="icon-btn wallet-avatar" aria-label="Configurações" onclick="openSettingsModal()">⚙</button></div>
   </div>
-  <div class="screen-body container is-fluid wallet-home">
-    <div class="wallet-balance-card">
+  <div class="screen-body mx-auto w-full max-w-screen-2xl px-4 md:px-8 wallet-home">
+    <div class="wallet-balance-card relative overflow-hidden rounded-2xl">
       <div class="wallet-orb wallet-orb-one"></div><div class="wallet-orb wallet-orb-two"></div>
-      <div class="wallet-card-content">
-        <div class="wallet-card-head"><span>◈ BOLSO ONE</span><span class="wallet-card-dots">●●●●</span></div>
+      <div class="wallet-card-content relative z-10 flex flex-col">
+        <div class="wallet-card-head flex items-center justify-between"><span>◈ BOLSO ONE</span><span class="wallet-card-dots">●●●●</span></div>
         <div class="wallet-balance-caption">Saldo disponível <button class="wallet-eye" onclick="toggleBalancePrivacy()" aria-label="Mostrar ou ocultar valores">◉</button></div>
         <div class="hero-value" id="hero-bal">R$ 0,00</div>
-        <div class="wallet-card-bottom"><span>MEU DINHEIRO</span><span>◉ 2026</span></div>
+        <div class="wallet-card-bottom flex items-center justify-between"><span>MEU DINHEIRO</span><span>◉ 2026</span></div>
       </div>
     </div>
-    <div class="wallet-pulse"><span class="wallet-pulse-dot"></span><span id="wallet-health">Seu dinheiro, sob controle</span><span class="wallet-pulse-arrow">↗</span></div>
-    <div class="wallet-actions">
+    <div class="wallet-pulse flex items-center gap-2"><span class="wallet-pulse-dot"></span><span id="wallet-health">Seu dinheiro, sob controle</span><span class="wallet-pulse-arrow">↗</span></div>
+    <div class="wallet-actions grid grid-cols-4 gap-3">
       <button onclick="openAddIncome(null)"><span class="wallet-action-icon wallet-in">↙</span><span>Receber</span></button>
       <button onclick="openAddExpense(null)"><span class="wallet-action-icon wallet-out">↗</span><span>Pagar</span></button>
       <button onclick="goTo('expense')"><span class="wallet-action-icon wallet-list">▤</span><span>Extrato</span></button>
       <button onclick="goTo('goals')"><span class="wallet-action-icon wallet-share">◎</span><span>Metas</span></button>
     </div>
-    <div class="wallet-section-heading"><div><span class="wallet-kicker">VISÃO GERAL</span><h2>Seu mês em foco</h2></div><button onclick="goTo('reports')">Detalhes ↗</button></div>
-    <div class="wallet-metrics">
-      <div class="wallet-metric"><div class="wallet-metric-icon wallet-in">↙</div><span>Entradas</span><strong id="hero-in">R$ 0,00</strong><small>Recebimentos do mês</small></div>
-      <div class="wallet-metric"><div class="wallet-metric-icon wallet-out">↗</div><span>Já pago</span><strong id="hero-out">R$ 0,00</strong><small>Dinheiro que saiu</small></div>
-      <div class="wallet-metric wallet-metric-wide"><div class="wallet-metric-icon wallet-list">◉</div><div><span>Saldo disponível agora</span><strong id="hero-sur">R$ 0,00</strong><small>Entradas menos despesas pagas</small></div><button onclick="goTo('expense')">Ver contas →</button></div><div class="wallet-metric wallet-metric-wide"><div class="wallet-metric-icon wallet-out">⌛</div><div><span>Contas ainda pendentes</span><strong id="hero-pending">R$ 0,00</strong></div></div><div class="wallet-metric wallet-metric-wide"><div class="wallet-metric-icon wallet-list">✦</div><div><span>Previsão após todas as contas</span><strong id="hero-forecast">R$ 0,00</strong></div></div>
+    <div class="wallet-section-heading flex items-end justify-between gap-3"><div><span class="wallet-kicker">VISÃO GERAL</span><h2>Seu mês em foco</h2></div><button onclick="goTo('reports')">Detalhes ↗</button></div>
+    <div class="wallet-metrics grid grid-cols-2 gap-3">
+      <div class="wallet-metric"><div class="wallet-metric-icon wallet-in grid place-items-center shrink-0">↙</div><span>Entradas</span><strong id="hero-in">R$ 0,00</strong><small>Recebimentos do mês</small></div>
+      <div class="wallet-metric"><div class="wallet-metric-icon wallet-out grid place-items-center shrink-0">↗</div><span>Já pago</span><strong id="hero-out">R$ 0,00</strong><small>Dinheiro que saiu</small></div>
+      <div class="wallet-metric wallet-metric-wide flex items-center gap-3"><div class="wallet-metric-icon wallet-list grid place-items-center shrink-0">◉</div><div><span>Saldo disponível agora</span><strong id="hero-sur">R$ 0,00</strong><small>Entradas menos despesas pagas</small></div><button onclick="goTo('expense')">Ver contas →</button></div><div class="wallet-metric wallet-metric-wide"><div class="wallet-metric-icon wallet-out">⌛</div><div><span>Contas ainda pendentes</span><strong id="hero-pending">R$ 0,00</strong></div></div><div class="wallet-metric wallet-metric-wide"><div class="wallet-metric-icon wallet-list">✦</div><div><span>Previsão após todas as contas</span><strong id="hero-forecast">R$ 0,00</strong></div></div>
     </div>
     <div class="wallet-section-heading"><div><span class="wallet-kicker">INTELIGÊNCIA</span><h2>Seu copiloto</h2></div></div>
     <div id="bolso-insights" class="wallet-insights"></div>
@@ -367,7 +368,7 @@ body{overflow:hidden}
     <div class="topbar-title">Entradas</div>
     <div class="month-badge" onclick="openMonthPicker()"><span id="lbl-inc">mai 2025</span></div>
   </div>
-  <div class="screen-body container is-fluid">
+  <div class="screen-body mx-auto w-full max-w-screen-2xl px-4 md:px-8">
     <div class="hero" style="background:var(--income-hero);">
       <div class="hero-label">total de entradas</div>
       <div class="hero-value pos" id="inc-total">R$ 0,00</div>
@@ -473,7 +474,7 @@ body{overflow:hidden}
 </div>
 
 <!-- NAV -->
-<nav class="bottom-nav">
+<nav class="bottom-nav flex items-center">
   <button class="nav-btn active" onclick="goTo('dash')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="9" height="9" rx="2"/><rect x="13" y="2" width="9" height="9" rx="2"/><rect x="2" y="13" width="9" height="9" rx="2"/><rect x="13" y="13" width="9" height="9" rx="2"/></svg>Início
   </button>
