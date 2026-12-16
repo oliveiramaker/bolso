@@ -616,6 +616,80 @@ body{overflow:hidden}
  .wallet-metric:hover,.wallet-insights:hover,.wallet-activity:hover{border-color:rgba(255,255,255,.24)!important}
 }
 @media(prefers-reduced-motion:reduce){.wallet-actions button,.month-badge,.icon-btn,.nav-btn{transition:none!important}}
+
+/* Balance card rebuild — opaque, deterministic surface (no blur/transparency) */
+.wallet-balance-card{
+ display:block!important;position:relative!important;isolation:isolate!important;
+ width:100%!important;min-height:204px!important;overflow:hidden!important;
+ padding:0!important;border-radius:20px!important;
+ background:linear-gradient(125deg,#202b25 0%,#141c19 54%,#101614 100%)!important;
+ border:1px solid rgba(190,220,200,.2)!important;
+ box-shadow:0 16px 38px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.09)!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.wallet-balance-card:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+ border-radius:inherit!important;pointer-events:none!important;
+ background:linear-gradient(110deg,rgba(255,255,255,.055),transparent 48%,rgba(255,255,255,.025))!important;
+}
+.wallet-balance-card:after{
+ content:""!important;position:absolute!important;z-index:0!important;pointer-events:none!important;
+ width:230px!important;height:230px!important;right:-95px!important;top:-125px!important;
+ border-radius:50%!important;filter:none!important;
+ background:radial-gradient(circle,rgba(174,220,190,.13),rgba(174,220,190,.035) 48%,transparent 72%)!important;
+}
+.wallet-balance-card .wallet-orb{display:none!important}
+.wallet-balance-card .wallet-card-content{
+ display:flex!important;position:relative!important;z-index:2!important;
+ visibility:visible!important;opacity:1!important;flex-direction:column!important;
+ min-height:204px!important;padding:23px 25px!important;color:#f7faf7!important;
+}
+.wallet-balance-card .wallet-card-head{
+ display:flex!important;justify-content:space-between!important;align-items:center!important;
+ color:#d8e4db!important;font-size:10px!important;font-weight:700!important;letter-spacing:1.5px!important;
+}
+.wallet-balance-card .wallet-card-dots{color:#91b09b!important;letter-spacing:3px!important}
+.wallet-balance-card .wallet-balance-caption{
+ display:flex!important;align-items:center!important;gap:10px!important;margin-top:24px!important;
+ color:#bdc9c0!important;font-size:13px!important;
+}
+.wallet-balance-card .wallet-eye{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:30px!important;height:27px!important;padding:0!important;border-radius:8px!important;
+ background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.15)!important;color:#fff!important;
+}
+.wallet-balance-card #hero-bal{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ margin:8px 0 20px!important;color:#fff!important;
+ font-size:clamp(35px,5vw,49px)!important;line-height:1.12!important;
+ font-weight:650!important;letter-spacing:-1.7px!important;
+}
+.wallet-balance-card .wallet-card-bottom{
+ display:flex!important;justify-content:space-between!important;align-items:center!important;
+ margin-top:auto!important;color:#91a197!important;font-size:10px!important;
+ font-weight:650!important;letter-spacing:1.3px!important;
+}
+@media(prefers-color-scheme:light){
+ .wallet-balance-card{
+  background:linear-gradient(125deg,#ffffff 0%,#f0f5f1 58%,#e6eee8 100%)!important;
+  border:1px solid #d9e3dc!important;
+  box-shadow:0 12px 30px rgba(28,55,38,.08),inset 0 1px 0 #fff!important;
+ }
+ .wallet-balance-card:before{background:linear-gradient(110deg,rgba(255,255,255,.72),transparent 52%,rgba(50,100,65,.035))!important}
+ .wallet-balance-card:after{background:radial-gradient(circle,rgba(90,150,105,.12),rgba(90,150,105,.025) 48%,transparent 72%)!important}
+ .wallet-balance-card .wallet-card-head{color:#43594a!important}
+ .wallet-balance-card .wallet-card-dots{color:#799482!important}
+ .wallet-balance-card .wallet-balance-caption{color:#5d6d62!important}
+ .wallet-balance-card .wallet-eye{background:#e7eee9!important;border-color:#d4e0d7!important;color:#344c3b!important}
+ .wallet-balance-card #hero-bal{color:#17251b!important}
+ .wallet-balance-card .wallet-card-bottom{color:#718578!important}
+}
+@media(max-width:520px){
+ .wallet-balance-card,.wallet-balance-card .wallet-card-content{min-height:190px!important}
+ .wallet-balance-card .wallet-card-content{padding:20px!important}
+ .wallet-balance-card .wallet-balance-caption{margin-top:21px!important}
+ .wallet-balance-card #hero-bal{font-size:36px!important}
+}
 </style>
 </head>
 <body>
