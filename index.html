@@ -312,15 +312,7 @@ body{overflow:hidden}
  .wallet-section-heading{margin-top:24px}
  .fab{right:17px;bottom:calc(var(--safe-bottom) + 80px)}
 }
-@media(min-width:761px){
- .screen-body{padding-bottom:45px}
- .wallet-home{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);column-gap:22px;align-content:start}
- .wallet-home>.wallet-balance-card,.wallet-home>.wallet-pulse,.wallet-home>.wallet-actions{grid-column:1/-1}
- .wallet-home>.wallet-section-heading:nth-of-type(1),.wallet-home>.wallet-metrics{grid-column:1}
- .wallet-home>#bolso-insights,.wallet-home>.wallet-section-heading:nth-of-type(2){grid-column:2}
- .wallet-home>.wallet-activity,.wallet-home>.wallet-chart{grid-column:1/-1}
- .wallet-home>.wallet-section-heading{align-self:end}
-}
+@media(min-width:761px){.screen-body{padding-bottom:45px}.wallet-home{display:block}}
 @media(max-width:380px){.wallet-action-icon{width:43px;height:43px}.wallet-metric{padding:13px 10px}.wallet-metric strong{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
