@@ -435,6 +435,58 @@ body{overflow:hidden}
 .wallet-balance-card .wallet-card-bottom{justify-content:space-between!important;margin-top:auto!important;font-size:10px!important}
 .wallet-balance-card .wallet-orb{z-index:0!important}
 @media(max-width:520px){.wallet-balance-card,.wallet-balance-card .wallet-card-content{min-height:178px!important}.wallet-balance-card .wallet-card-content{padding:19px!important}}
+
+/* Automatic light appearance: follows the operating system preference */
+@media (prefers-color-scheme: light){
+ :root{color-scheme:light;--bg:#f6f7f8;--surface:#fff;--surface2:#f1f2f3;--surface3:#e9ebed;--border:#e5e7eb;--border2:#d5d9de;--text:#17191c;--text2:#50565e;--muted:#737b85;--accent:#17191c;--accent2:#30343a;--danger:#c83d48;--success:#23834e;--warn:#a66b12;--info:#2867a8;--hero-bg:#fff;--hero-border:#e4e6e9;--hero-glow:rgba(0,0,0,.025);--income-hero:#fff;--expense-hero:#fff;--nav-bg:rgba(255,255,255,.96);--stat-bg:#f2f3f5;--shadow:0 4px 18px rgba(20,25,30,.04);--shadow-card:0 4px 20px rgba(20,25,30,.035)}
+ html,body{background:#f6f7f8!important;color:#17191c!important}
+ .topbar{background:rgba(246,247,248,.94);border-color:#e5e7eb}
+ .topbar-title,.wallet-topbar .topbar-title,.wallet-section-heading h2,.tx-name,.inc-name,.exp-name,.goal-name{color:#17191c!important}
+ .wallet-eyebrow,.wallet-kicker,.wallet-card-dots,.wallet-card-bottom,.wallet-balance-caption{color:#737b85!important}
+ .month-badge,.icon-btn{background:#fff;border-color:#dfe2e6;color:#25292e}
+ .wallet-balance-card{background:#fff!important;border-color:#e1e4e8;box-shadow:0 5px 22px rgba(20,25,30,.035)}
+ .wallet-balance-card .wallet-card-content{color:#17191c!important}
+ .wallet-balance-card .wallet-card-head,.wallet-balance-card .wallet-card-head span:first-child{color:#555d66!important}
+ .wallet-balance-card .wallet-balance-caption,.wallet-balance-card .wallet-card-bottom{color:#737b85!important}
+ .wallet-balance-card #hero-bal{color:#17191c!important}
+ .wallet-pulse{color:#50565e;border-color:#e5e7eb}
+ .wallet-pulse-dot{background:#23834e}
+ .wallet-pulse-arrow{color:#343a40}
+ .wallet-actions button{background:#fff;border-color:#e2e5e9;color:#272c32}
+ .wallet-action-icon{background:transparent!important}
+ .wallet-in{color:#23834e!important}.wallet-out{color:#c83d48!important}.wallet-list{color:#4d647d!important}.wallet-share{color:#7355a5!important}
+ .wallet-section-heading button{color:#3d4650}
+ .wallet-metric,.wallet-insights,.wallet-activity,.wallet-chart,.card,.hero{background:#fff!important;border-color:#e5e7eb;color:#17191c}
+ .wallet-metric span,.hero-label,.hero-stat-label,.sec,.chip-label,.sort-label{color:#737b85!important}
+ .wallet-metric strong,.hero-value{color:#17191c!important}
+ .wallet-metric small,.tx-sub,.inc-sub,.exp-meta{color:#737b85!important}
+ .wallet-metric-wide button{background:#17191c;color:#fff}
+ .hero-stat,.stat-box{background:#f5f6f7;border-color:#e6e8eb}
+ .search-wrap{background:#fff;border-color:#dfe3e8}
+ .search-input{color:#17191c}.search-input::placeholder{color:#8a929b}
+ .fi,.sort-select{background:#fff;border-color:#d9dee4;color:#17191c}
+ .fi::placeholder{color:#8a929b}.fl{color:#505862}
+ .btn-primary{background:#17191c;border-color:#17191c;color:#fff}
+ .btn-primary:hover{background:#353a40;color:#fff}
+ .btn-ghost{background:#fff;border-color:#d9dee4;color:#343a40}
+ .btn-danger-outline{border-color:#e5b5b9;color:#b42332}
+ .chip{background:#f5f6f7;border-color:#e0e3e7;color:#505862}
+ .chip.active,.chip.active-type{background:#17191c;color:#fff;border-color:#17191c}
+ .inc-item,.exp-item,.budget-item,.goal-item{background:#fff;border-color:#e5e7eb}
+ .tx{border-color:#e5e7eb}
+ .prog{background:#e7e9ec}.prog-fill{background:#24282d!important}
+ .overlay{background:rgba(20,24,28,.36)}
+ .sheet{background:#fff;border-color:#e0e3e7;color:#17191c}
+ .modal-title{color:#17191c}.handle{background:#c5cbd2}
+ .toast{background:#fff;border-color:#dfe3e8;color:#17191c;box-shadow:0 8px 30px rgba(0,0,0,.1)}
+ .bottom-nav{background:rgba(255,255,255,.96);border-color:#e5e7eb}
+ .nav-btn{color:#777f89}.nav-btn.active{background:#f0f1f3;color:#17191c}
+ .fab{background:#17191c;color:#fff}
+ .wallet-metric-icon{color:#4c5560}
+ .wallet-metric-wide button{background:#17191c;color:#fff}
+ .danger-zone{border-color:#f0c9cc}.danger-zone-title{color:#b42332}
+ .install-alert{background:#f4f7ee;border-color:#dce7c9}.install-alert-title{color:#46621c}
+}
 </style>
 </head>
 <body>
