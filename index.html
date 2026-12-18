@@ -1753,7 +1753,7 @@ function normalizeBackup(raw){
   var data=raw&&raw.format==='bolso-backup'?raw.data:raw;
   if(!data||typeof data!=='object'||!Array.isArray(data.incomes)||!Array.isArray(data.expenses))
     throw new Error('O arquivo não contém entradas e despesas válidas.');
-  function validEntry(x){return x&&typeof x==='object'&&typeof x.desc==='string'&&typeof x.date==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x.date)&&Number.isFinite(Number(x.val))&&Number(x.val)>=0;}
+  function validEntry(x){return x&&typeof x==='object'&&typeof x.desc==='string'&&typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number.isFinite(Number(x.val))&&Number(x.val)>=0;}
   if(!data.incomes.every(validEntry)||!data.expenses.every(validEntry))
     throw new Error('Há movimentações inválidas no arquivo.');
   if(data.goals!==undefined&&!Array.isArray(data.goals))throw new Error('Metas inválidas.');
